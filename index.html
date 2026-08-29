@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed — Data Science Student</title>
+<meta name="description" content="Portfolio of Mohammed — Data Science student at Alexandria University, also studying Software Engineering at the University of Palestine. Machine learning, applied data work, and practical software projects.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohammed — Data Science & Software Engineering">
+<meta property="og:description" content="Portfolio showcasing data science, machine learning, and software development projects.">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mohammed — Data Science & Software Engineering">
+<meta name="twitter:description" content="Portfolio showcasing data science, machine learning, and software development projects.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232E4374'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' font-weight='700' fill='%23C98A3B' text-anchor='middle'%3Em%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F6F7FA;
+    --panel: #FFFFFF;
+    --ink: #1A2233;
+    --ink-soft: #5B6472;
+    --indigo: #2E4374;
+    --indigo-deep: #1B2740;
+    --amber: #C98A3B;
+    --line: #E1E4EA;
+    --term-bg: #101828;
+    --term-ink: #D9E2F1;
+    --term-green: #7FD99B;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --radius: 10px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--amber); color:#fff; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,247,250,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .logo{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{ color:var(--amber); }
+  nav ul{
+    list-style:none;
+    display:flex; gap:32px;
+  }
+  nav a{
+    font-size:14px;
+    font-weight:500;
+    color:var(--ink-soft);
+    transition:color .2s ease;
+    position:relative;
+  }
+  nav a:hover{ color:var(--indigo); }
+  nav a:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .menu-btn{
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+    width:36px; height:36px;
+    background:none; border:none;
+    cursor:pointer;
+  }
+  .menu-btn span{
+    display:block;
+    width:100%; height:2px;
+    background:var(--ink);
+    border-radius:2px;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .menu-btn.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .menu-btn.open span:nth-child(2){ opacity:0; }
+  .menu-btn.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu{
+    display:none;
+    flex-direction:column;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu.open{ max-height:280px; }
+  .mobile-menu a{
+    padding:16px 32px;
+    font-size:15px;
+    font-weight:500;
+    color:var(--ink);
+    border-top:1px solid var(--line);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:96px 0 88px;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--indigo);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:20px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:24px; height:1px;
+    background:var(--amber);
+    display:inline-block;
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    margin-bottom:22px;
+  }
+  h1 span{ color:var(--indigo); }
+  .hero-sub{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin-bottom:32px;
+  }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--body);
+    font-weight:600;
+    font-size:14.5px;
+    padding:13px 24px;
+    border-radius:8px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--indigo);
+    color:#fff;
+  }
+  .btn-primary:hover{ background:var(--indigo-deep); transform:translateY(-1px); }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border-color:var(--line);
+  }
+  .btn-ghost:hover{ border-color:var(--indigo); color:var(--indigo); transform:translateY(-1px); }
+
+  /* Terminal signature element */
+  .terminal{
+    background:var(--term-bg);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 20px 50px -20px rgba(16,24,40,0.45);
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:7px;
+    padding:12px 16px;
+    background:rgba(255,255,255,0.04);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .terminal-bar .tdot{ width:10px; height:10px; border-radius:50%; }
+  .tdot.red{ background:#EB5B5B; }
+  .tdot.yellow{ background:#E8B84B; }
+  .tdot.green{ background:#61C776; }
+  .terminal-bar .tlabel{
+    margin-left:auto;
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:rgba(217,226,241,0.4);
+  }
+  .terminal-body{
+    padding:26px 22px 30px;
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--term-ink);
+    min-height:220px;
+  }
+  .terminal-body .line{ margin-bottom:14px; color:rgba(217,226,241,0.55); }
+  .terminal-body .prompt{ color:var(--term-green); }
+  .terminal-body .path{ color:#8EB4E8; }
+  .type-line{
+    display:flex; align-items:center; gap:2px;
+    color:#fff;
+    font-weight:500;
+  }
+  .cursor{
+    display:inline-block;
+    width:8px; height:17px;
+    background:var(--amber);
+    margin-left:2px;
+    animation:blink 1s step-start infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:80px 0; border-top:1px solid var(--line); }
+  .section-head{ margin-bottom:44px; }
+  .section-num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--amber);
+    margin-bottom:10px;
+    display:block;
+  }
+  h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.8rem;
+    color:var(--ink);
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .about-grid p{ color:var(--ink-soft); margin-bottom:16px; font-size:15.5px; }
+  .about-grid p strong{ color:var(--ink); font-weight:600; }
+
+  .fact-panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 24px;
+  }
+  .fact-panel dl{ display:grid; grid-template-columns:auto 1fr; gap:12px 16px; }
+  .fact-panel dt{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+    padding-top:2px;
+  }
+  .fact-panel dd{ font-size:14.5px; color:var(--ink); font-weight:500; }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  .skill-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .skill-card h3{
+    font-family:var(--display);
+    font-size:15px;
+    font-weight:600;
+    margin-bottom:14px;
+    color:var(--indigo);
+  }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:5px;
+    padding:5px 9px;
+  }
+  .tag::before{ content:"--"; color:var(--amber); }
+
+  /* ---------- Projects ---------- */
+  .project-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    margin-bottom:24px;
+  }
+  .project-window-bar{
+    display:flex; align-items:center; gap:7px;
+    padding:11px 16px;
+    background:#EEF0F4;
+    border-bottom:1px solid var(--line);
+  }
+  .project-window-bar .tdot{ width:9px; height:9px; border-radius:50%; }
+  .project-window-bar .plabel{
+    margin-left:auto;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .project-body{ padding:28px 28px 26px; }
+  .project-body h3{
+    font-family:var(--display);
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .project-body p{ color:var(--ink-soft); font-size:15px; margin-bottom:18px; max-width:64ch; }
+  .project-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .project-link{
+    font-family:var(--mono);
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--indigo);
+    display:inline-flex; align-items:center; gap:6px;
+    border-bottom:1px solid transparent;
+    transition:border-color .15s ease;
+  }
+  .project-link:hover{ border-color:var(--indigo); }
+
+  .project-card.placeholder{
+    border-style:dashed;
+    background:transparent;
+    display:flex; align-items:center; justify-content:center;
+    padding:36px;
+    color:var(--ink-soft);
+    font-family:var(--mono);
+    font-size:13.5px;
+    text-align:center;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-panel{
+    background:var(--indigo);
+    border-radius:16px;
+    padding:56px 48px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  .contact-panel h2{ color:#fff; font-size:1.9rem; margin-bottom:8px; }
+  .contact-panel p{ color:rgba(255,255,255,0.7); font-size:15px; }
+  .contact-links{ display:flex; gap:14px; flex-wrap:wrap; }
+  .contact-links a{
+    font-family:var(--mono);
+    font-size:14px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    color:#fff;
+    padding:12px 20px;
+    border-radius:8px;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .contact-links a:hover{ background:rgba(255,255,255,0.18); transform:translateY(-1px); }
+
+  footer{
+    text-align:center;
+    padding:32px 0 40px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+
+  @media (max-width: 860px){
+    .hero{ grid-template-columns:1fr; padding-top:56px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .skills-grid{ grid-template-columns:1fr 1fr; }
+    nav ul{ display:none; }
+    .menu-btn{ display:flex; }
+    .mobile-menu{ display:flex; }
+    .contact-panel{ padding:40px 28px; }
+  }
+  @media (max-width: 560px){
+    .skills-grid{ grid-template-columns:1fr; }
+    .wrap{ padding:0 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">mohammed<span class="dot">.</span>dev</div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<section class="hero wrap" style="border-top:none;">
+  <div>
+    <div class="eyebrow">Portfolio</div>
+    <h1>Mohammed —<br><span>Data Science &<br>Software Engineering.</span></h1>
+    <p class="hero-sub">Data Science student at Alexandria University, currently also studying Software Engineering at the University of Palestine — building real projects across applied data work, model building, and practical software development, and learning why a tool is the right choice, not just how to use it.</p>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="terminal">
+    <div class="terminal-bar">
+      <span class="tdot red"></span>
+      <span class="tdot yellow"></span>
+      <span class="tdot green"></span>
+      <span class="tlabel">whoami.sh</span>
+    </div>
+    <div class="terminal-body">
+      <div class="line"><span class="prompt">mohammed@portfolio</span><span class="path">:~$</span> whoami</div>
+      <div class="type-line"><span id="typed"></span><span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01 / About</span>
+      <h2>Who I am</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a <strong>Data Science student</strong> at Alexandria University, and I'm currently also studying <strong>Software Engineering</strong> at the University of Palestine, at the same time. My path started in <strong>front-end web development</strong> — HTML, CSS, JavaScript, and Git — before I moved into data science and software development.</p>
+        <p>I'd describe myself as beginner-to-intermediate: I've got hands-on exposure across a wide range of tools and concepts, but I'm deliberately going deeper — turning "I know how to run this" into "I understand why this is the right approach for the problem."</p>
+        <p>Right now I'm splitting my focus between <strong>data science / ML projects</strong> and <strong>practical software builds</strong> — treating each project as a chance to practice reasoning through a problem end to end, not just producing a working result.</p>
+      </div>
+      <div class="fact-panel">
+        <dl>
+          <dt>education</dt><dd>Alexandria University — Data Science</dd>
+          <dt>also studying</dt><dd>Software Engineering — University of Palestine</dd>
+          <dt>foundation</dt><dd>Front-end web development</dd>
+          <dt>approach</dt><dd>Build real projects, understand the "why"</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02 / Skills</span>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Python & Data Science</h3>
+        <div class="tags">
+          <span class="tag">python</span>
+          <span class="tag">numpy</span>
+          <span class="tag">pandas</span>
+          <span class="tag">matplotlib</span>
+          <span class="tag">seaborn</span>
+          <span class="tag">plotly</span>
+          <span class="tag">jupyter</span>
+          <span class="tag">data-cleaning</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Machine Learning & AI</h3>
+        <div class="tags">
+          <span class="tag">regression</span>
+          <span class="tag">classification</span>
+          <span class="tag">clustering</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">cross-val</span>
+          <span class="tag">model-eval</span>
+          <span class="tag">ai</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Software Development</h3>
+        <div class="tags">
+          <span class="tag">java</span>
+          <span class="tag">cpp</span>
+          <span class="tag">oop</span>
+          <span class="tag">data-structures</span>
+          <span class="tag">algorithms</span>
+          <span class="tag">pyqt5</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>SQL & Databases</h3>
+        <div class="tags">
+          <span class="tag">select</span>
+          <span class="tag">joins</span>
+          <span class="tag">group-by</span>
+          <span class="tag">aggregations</span>
+          <span class="tag">sqlite</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Web Development</h3>
+        <div class="tags">
+          <span class="tag">html</span>
+          <span class="tag">css</span>
+          <span class="tag">javascript</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Tools & Platforms</h3>
+        <div class="tags">
+          <span class="tag">git</span>
+          <span class="tag">github</span>
+          <span class="tag">linux</span>
+          <span class="tag">vscode</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03 / Projects</span>
+      <h2>Things I've built</h2>
+    </div>
+
+    <div class="project-card">
+      <div class="project-window-bar">
+        <span class="tdot red"></span>
+        <span class="tdot yellow"></span>
+        <span class="tdot green"></span>
+        <span class="plabel">store_system — main</span>
+      </div>
+      <div class="project-body">
+        <h3>HM Style — Retail Management System</h3>
+        <p>A desktop retail management system built for a clothing store, with separate admin, cashier, and owner modules. Handles sales, returns, and inventory, with barcode support, PDF invoice generation, an Arabic UI, and a Telegram bot for reporting — all backed by SQLite.</p>
+        <div class="project-tags">
+          <span class="tag">python</span>
+          <span class="tag">pyqt5</span>
+          <span class="tag">sqlite</span>
+          <span class="tag">telegram-bot-api</span>
+        </div>
+        <a class="project-link" href="https://github.com/mohammed297/store_system/tree/main" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-window-bar">
+        <span class="tdot red"></span>
+        <span class="tdot yellow"></span>
+        <span class="tdot green"></span>
+        <span class="plabel">student-information-system</span>
+      </div>
+      <div class="project-body">
+        <h3>Student Information System</h3>
+        <p>A console-based Java application for storing and searching student records, built as an OOP / data-structures practice exercise. Supports adding students with duplicate roll-number checking, searching and listing records, and in-memory storage via <code>ArrayList&lt;Student&gt;</code>.</p>
+        <div class="project-tags">
+          <span class="tag">java</span>
+          <span class="tag">oop</span>
+          <span class="tag">arraylist</span>
+          <span class="tag">console-app</span>
+        </div>
+        <a class="project-link" href="https://github.com/mohammed297/Student_Info/tree/main" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-window-bar">
+        <span class="tdot red"></span>
+        <span class="tdot yellow"></span>
+        <span class="tdot green"></span>
+        <span class="plabel">online-exam-system</span>
+      </div>
+      <div class="project-body">
+        <h3>Online Exam System</h3>
+        <p>A console-based Java application for managing courses, exams, and student results. Admins can add courses and true/false questions; students enroll, take exams from the console, and get scored — with basic Admin/Student role separation across a small OOP class structure.</p>
+        <div class="project-tags">
+          <span class="tag">java</span>
+          <span class="tag">oop</span>
+          <span class="tag">role-based-access</span>
+          <span class="tag">console-app</span>
+        </div>
+        <a class="project-link" href="https://github.com/mohammed297/Online_Exam" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card placeholder">
+      More projects in progress — data science and software development work coming soon.
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div>
+        <h2>Let's connect</h2>
+        <p>Open to opportunities in data science and software development.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:mhmdturkieh@gmail.com">Email ↗</a>
+        <a href="https://github.com/mohammed297" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/mohammed-turkeya-b2168a249" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  built by mohammed — {{YEAR}}
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuBtn.classList.toggle('open', isOpen);
+    menuBtn.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuBtn.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+<script>
+  document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
+  document.querySelector('footer').innerHTML = document.querySelector('footer').innerHTML.replace('{{YEAR}}', new Date().getFullYear());
+
+  const roles = [
+    "data science student",
+    "machine learning practitioner",
+    "software engineer in training",
+    "data-driven builder"
+  ];
+  const el = document.getElementById('typed');
+  let roleIndex = 0, charIndex = 0, deleting = false;
+
+  function tick(){
+    const current = roles[roleIndex];
+    if(!deleting){
+      charIndex++;
+      el.textContent = current.slice(0, charIndex);
+      if(charIndex === current.length){
+        deleting = true;
+        setTimeout(tick, 1400);
+        return;
+      }
+    } else {
+      charIndex--;
+      el.textContent = current.slice(0, charIndex);
+      if(charIndex === 0){
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+      }
+    }
+    setTimeout(tick, deleting ? 35 : 55);
+  }
+  tick();
+</script>
+
+</body>
+</html>
