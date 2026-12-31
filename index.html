@@ -56,7 +56,7 @@
   .wrap{
     max-width:1080px;
     margin:0 auto;
-    padding:0 32px;
+    padding-inline:32px;
   }
 
   /* ---------- Header ---------- */
@@ -125,7 +125,7 @@
     background:var(--bg);
     border-bottom:1px solid var(--line);
   }
-  .mobile-menu.open{ max-height:280px; }
+  .mobile-menu.open{ max-height:320px; }
   .mobile-menu a{
     padding:16px 32px;
     font-size:15px;
@@ -136,7 +136,7 @@
 
   /* ---------- Hero ---------- */
   .hero{
-    padding:96px 0 88px;
+    padding-block:96px 88px;
     display:grid;
     grid-template-columns:1.1fr 0.9fr;
     gap:56px;
@@ -292,6 +292,7 @@
     grid-template-columns:repeat(3, 1fr);
     gap:20px;
   }
+  .skill-card p { margin-bottom: 10px; }
   .skill-card{
     background:var(--panel);
     border:1px solid var(--line);
@@ -414,7 +415,7 @@
   }
   @media (max-width: 560px){
     .skills-grid{ grid-template-columns:1fr; }
-    .wrap{ padding:0 20px; }
+    .wrap{ padding-inline:20px; }
   }
 
   @media (prefers-reduced-motion: reduce){
