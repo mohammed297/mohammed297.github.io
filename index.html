@@ -422,6 +422,18 @@
     .cursor{ animation:none; }
     html{ scroll-behavior:auto; }
   }
+
+  /* ---------- Demo dialogs ---------- */
+  [hidden]{ display:none !important; }
+  button.project-link{ background:none; border-width:0 0 1px; border-style:solid; border-color:transparent; cursor:pointer; margin-right:18px; }
+  button.project-link:hover{ border-color:var(--indigo); }
+  .demo{ margin:auto; width:min(960px, 94vw); max-height:90vh; border:0; border-radius:12px; color:var(--ink); }
+  .demo::backdrop{ background:rgba(16,24,40,.7); }
+  .demo-body{ padding:20px; }
+  .demo-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+  .demo-head button{ background:none; border:0; font-size:20px; cursor:pointer; }
+  .demo img, .demo video{ display:block; width:100%; margin-bottom:14px; border:1px solid var(--line); border-radius:8px; }
+  .demo pre{ background:var(--term-bg); color:var(--term-ink); font:13px/1.5 var(--mono); padding:18px; border-radius:8px; overflow-x:auto; }
 </style>
 </head>
 <body>
@@ -459,6 +471,7 @@
     <div class="cta-row">
       <a href="#projects" class="btn btn-primary">View Projects</a>
       <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      <a id="cvBtn" href="Mohammed_Turkeya_CV.pdf" class="btn btn-ghost" download>Download CV</a>
     </div>
   </div>
 
@@ -523,6 +536,7 @@
           <span class="tag">sqlite</span>
           <span class="tag">telegram-bot-api</span>
         </div>
+        <button type="button" class="project-link" data-demo="store" hidden>View demo</button>
         <a class="project-link" href="https://github.com/mohammed297/store_system/tree/main" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
     </div>
@@ -536,13 +550,14 @@
       </div>
       <div class="project-body">
         <h3>Student Information System</h3>
-        <p>A console-based Java application for storing and searching student records, built as an OOP / data-structures practice exercise. Supports adding students with duplicate roll-number checking, searching and listing records, and in-memory storage via <code>ArrayList&lt;Student&gt;</code>.</p>
+        <p>A console-based Java application for storing and searching student records, built as an OOP / data-structures practice exercise. Supports adding, searching, updating and deleting student records, and in-memory storage via <code>ArrayList&lt;Student&gt;</code>.</p>
         <div class="project-tags">
           <span class="tag">java</span>
           <span class="tag">oop</span>
           <span class="tag">arraylist</span>
           <span class="tag">console-app</span>
         </div>
+        <button type="button" class="project-link" data-demo="students">View demo</button>
         <a class="project-link" href="https://github.com/mohammed297/Student_Info/tree/main" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
     </div>
@@ -563,6 +578,7 @@
           <span class="tag">role-based-access</span>
           <span class="tag">console-app</span>
         </div>
+        <button type="button" class="project-link" data-demo="exam">View demo</button>
         <a class="project-link" href="https://github.com/mohammed297/Online_Exam" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
     </div>
@@ -570,14 +586,15 @@
     <div class="project-card">
       <div class="project-window-bar">
         <span class="tdot red"></span><span class="tdot yellow"></span><span class="tdot green"></span>
-        <span class="plabel">spotify-data-analysis — Power BI</span>
+        <span class="plabel">spotify-data-analysis — team project</span>
       </div>
       <div class="project-body">
         <h3>Spotify Tracks — Data Analysis & Visualization</h3>
-        <p>A Power BI data analysis project exploring factors related to song popularity. The work includes cleaning and preparing track data, building a star-schema model with fact and dimension tables, and creating report pages with visualizations and DAX measures. The cleaned dataset contains approximately 89,740 tracks across 114 genres.</p>
+        <p>A five-person Power BI team project asking what makes a song popular on Spotify. My part was cleaning the tracks data in Power Query, building the star-schema model, and the Genres page. The data covers 89,740 tracks across 114 genres. One team finding: single audio features show almost no linear correlation with popularity (|r| &lt; 0.07).</p>
         <div class="project-tags">
           <span class="tag">power-bi</span><span class="tag">data-cleaning</span><span class="tag">data-modeling</span><span class="tag">dax</span><span class="tag">data-visualization</span>
         </div>
+        <button type="button" class="project-link" data-demo="spotify" hidden>View demo</button>
       </div>
     </div>
 
@@ -588,10 +605,11 @@
       </div>
       <div class="project-body">
         <h3>Cevia — Online Perfume Store</h3>
-        <p>A team-built e-commerce website for men's, women's, and unisex fragrances. My contribution focused on the Shop page, including product browsing and the front-end experience using HTML, CSS, and JavaScript. The wider course project also includes product management, cart and checkout flows, and a Node.js, Express, and MongoDB backend.</p>
+        <p>A team-built e-commerce website for men's, women's, and unisex fragrances. My contribution covered the Shop page with search and filters, and connecting the Manage Products page (add, edit, delete) to the API. The wider course project also includes product management, cart and checkout flows, and a Node.js, Express, and MongoDB backend.</p>
         <div class="project-tags">
           <span class="tag">html</span><span class="tag">css</span><span class="tag">javascript</span><span class="tag">node-js</span><span class="tag">express</span><span class="tag">mongodb</span><span class="tag">team-project</span>
         </div>
+        <button type="button" class="project-link" data-demo="cevia" hidden>View demo</button>
         <a class="project-link" href="https://github.com/Mn05l/Cevia-store" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
     </div>
@@ -747,6 +765,207 @@
     setTimeout(tick, deleting ? 35 : 55);
   }
   tick();
+</script>
+
+<dialog class="demo" id="demo-students">
+  <div class="demo-body">
+    <div class="demo-head"><h3>Student Information System — sample run</h3><button type="button" data-close aria-label="Close">✕</button></div>
+    <pre>#The Task that you want to perform 
+1. Add the Student Details 
+2. Find the Student Details by Roll Number 
+3. Find the Student Details by First Name 
+4. Find the Student Details by Course Id 
+5. Find the Total number of Students 
+6. Delete the Students Details by Roll Number 
+7. Update the Students Details by Roll Number 
+8. TO Exit 
+
+## Enter your choice : 1
+#Enter First name : Sara
+#Enter Last name : Ali
+#Enter Roll Number : 1
+#Enter CGPA : 3.6
+#Enter the courses ID , to exit add 0 : 
+101 102 0
+
+#########################################
+
+#The Task that you want to perform 
+1. Add the Student Details 
+2. Find the Student Details by Roll Number 
+3. Find the Student Details by First Name 
+4. Find the Student Details by Course Id 
+5. Find the Total number of Students 
+6. Delete the Students Details by Roll Number 
+7. Update the Students Details by Roll Number 
+8. TO Exit 
+
+## Enter your choice : 2
+##Enter Roll Number :1
+
+** Student details :
+First name = Sara
+Last name = Ali
+Roll Number = 1
+CGPA = 3.6
+Courses = [101, 102]
+
+#########################################
+
+#The Task that you want to perform 
+1. Add the Student Details 
+2. Find the Student Details by Roll Number 
+3. Find the Student Details by First Name 
+4. Find the Student Details by Course Id 
+5. Find the Total number of Students 
+6. Delete the Students Details by Roll Number 
+7. Update the Students Details by Roll Number 
+8. TO Exit 
+
+## Enter your choice : 5
+Number of student in system = 1 you can have a max of 50 students you can have 49 more students 
+
+#########################################
+
+#The Task that you want to perform 
+1. Add the Student Details 
+2. Find the Student Details by Roll Number 
+3. Find the Student Details by First Name 
+4. Find the Student Details by Course Id 
+5. Find the Total number of Students 
+6. Delete the Students Details by Roll Number 
+7. Update the Students Details by Roll Number 
+8. TO Exit 
+
+## Enter your choice : 8
+** Log out **</pre>
+  </div>
+</dialog>
+<dialog class="demo" id="demo-exam">
+  <div class="demo-body">
+    <div class="demo-head"><h3>Online Exam System — sample run</h3><button type="button" data-close aria-label="Close">✕</button></div>
+    <pre># Enter ID: 11
+** Admin mode **
+# Enter the password: Adel2004
+** Successful login **
+1. Math
+2. Sience
+3. English
+0. logout
+# Enter the course number ID: 1
+# function :
+1. show grades
+2. add question
+# Enter choice : 1
+Ahmed	Mark:3
+Omar	Mark:4
+Ameer	Mark:4
+------------------------
+1. Math
+2. Sience
+3. English
+0. logout
+# Enter the course number ID: 1
+# function :
+1. show grades
+2. add question
+# Enter choice : 2
+# Enter question ID [&gt;15]: 16
+# Enter question : 5*3=15
+# Enter Answer (true/false):true
+** Successful Entered **
+------------------------
+1. Math
+2. Sience
+3. English
+0. logout
+# Enter the course number ID: 0
+
+** Log out **
+
+--------------------------------------------
+
+# Enter ID: 101
+** Student mode **
+# Enter the password: Ahmed2004
+** Successful login **
+Math	||	ID:1
+Sience	||	ID:2
+English	||	ID:3
+log out	||	ID:0
+# Enter the course ID: 1
+Answer with true or false (T/F): 
+1. -1 is integer number ?
+T
+2. 10-7=2 : ?
+T
+3. 4+7=11 ?
+T
+4. 5*3=15 ?
+T
+5. 1.5 is double number ?
+T
+Your mark is 4/5
+# Do you want to choose another course (y/n) ? n
+
+** Log out **
+
+--------------------------------------------
+
+# Enter ID: 0
+# ID not exist , Do you want try new ID (y/n) ?
+n</pre>
+  </div>
+</dialog>
+
+<script>
+  // To add media: drop the file in assets/ with the name listed here. Missing files are skipped.
+  const galleries = {
+    store:   { title: 'M T Store', video: 'assets/store/demo.mp4', note: 'Screens shown with sample data.',
+               images: [['assets/store/cashier.jpg','Cashier screen'], ['assets/store/admin.jpg','Inventory management'], ['assets/store/owner.jpg','Owner dashboard']] },
+    cevia:   { title: 'Cevia', note: 'Team project.',
+               images: [['assets/cevia/home.jpg','Home page'], ['assets/cevia/shop.jpg','Shop page'], ['assets/cevia/product.jpg','Product page'], ['assets/cevia/manage.jpg','Manage products']] },
+    spotify: { title: 'Spotify Analysis', note: 'Team project. The Genres page is my part.',
+               images: [['assets/spotify/genres.jpg','Genres page'], ['assets/spotify/home.jpg','Home page'], ['assets/spotify/artists.jpg','Artists page'], ['assets/spotify/audio.jpg','Audio features page'], ['assets/spotify/explicit.jpg','Explicit and featured songs page'], ['assets/spotify/hits.jpg','Hit songs page']] }
+  };
+
+  for (const [key, g] of Object.entries(galleries)) {
+    const d = document.createElement('dialog');
+    d.className = 'demo';
+    d.id = 'demo-' + key;
+    d.innerHTML = `<div class="demo-body"><div class="demo-head"><h3>${g.title}</h3><button type="button" data-close aria-label="Close">✕</button></div><p>${g.note || ''}</p><div class="media"></div></div>`;
+    document.body.appendChild(d);
+    const media = d.querySelector('.media');
+    const show = () => { document.querySelector(`[data-demo="${key}"]`).hidden = false; };
+
+    if (g.video) {
+      const v = document.createElement('video');
+      v.controls = true; v.preload = 'metadata'; v.hidden = true;
+      v.onloadedmetadata = () => { v.hidden = false; show(); };
+      v.onerror = () => v.remove();
+      v.src = g.video;
+      media.appendChild(v);
+    }
+    for (const [src, alt] of g.images) {
+      const img = document.createElement('img');
+      img.alt = alt;
+      img.onload = show;
+      img.onerror = () => img.remove();
+      img.src = src;
+      media.appendChild(img);
+    }
+  }
+
+  document.querySelectorAll('[data-demo]').forEach(btn =>
+    btn.addEventListener('click', () => document.getElementById('demo-' + btn.dataset.demo).showModal()));
+
+  document.querySelectorAll('dialog.demo').forEach(d => {
+    d.addEventListener('click', e => {
+      // e.target === d means the click landed on the backdrop
+      if (e.target === d || e.target.closest('[data-close]')) d.close();
+    });
+    d.addEventListener('close', () => d.querySelectorAll('video').forEach(v => v.pause()));
+  });
 </script>
 
 </body>
